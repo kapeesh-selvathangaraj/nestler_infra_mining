@@ -1,0 +1,9 @@
+export { default as Hero } from './Hero';
+export { default as VisualStrip } from './VisualStrip';
+export { default as Snapshot } from './Snapshot';
+export { default as Products } from './Products';
+export { default as Quality } from './Quality';
+export { default as Approvals } from './Approvals';
+export { default as Export } from './Export';
+export { default as Team } from './Team';
+export { default as Inquiry } from './Inquiry';

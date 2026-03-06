@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; -webkit-font-smoothing: antialiased; }
+body { font-family: 'DM Sans', sans-serif; background: #fafaf9; color: #1c1917; overflow-x: hidden; }
+
+/* Font helpers */
+.fd { font-family: 'Playfair Display', serif !important; }
+.fm { font-family: 'DM Mono', monospace !important; }
+
+/* Reveal animation */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal.d1.in { transition-delay: .1s; }
+.reveal.d2.in { transition-delay: .2s; }
+.reveal.d3.in { transition-delay: .3s; }
+.reveal.d4.in { transition-delay: .4s; }
+.reveal.d5.in { transition-delay: .5s; }
+.reveal.d6.in { transition-delay: .6s; }
+
+/* Hero entrance animations */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes heroScale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(1deg); }
+}
+
+.hero-animate { animation: heroFadeUp .9s cubic-bezier(.16,1,.3,1) forwards; opacity: 0; }
+.hero-animate.d1 { animation-delay: .15s; }
+.hero-animate.d2 { animation-delay: .3s; }
+.hero-animate.d3 { animation-delay: .45s; }
+.hero-animate.d4 { animation-delay: .6s; }
+.hero-animate.d5 { animation-delay: .75s; }
+.hero-animate.d6 { animation-delay: .9s; }
+
+.hero-scale { animation: heroScale 1s cubic-bezier(.16,1,.3,1) forwards; opacity: 0; animation-delay: .2s; }
+.hero-slide-left { animation: slideInLeft .8s cubic-bezier(.16,1,.3,1) forwards; opacity: 0; }
+.hero-slide-right { animation: slideInRight .8s cubic-bezier(.16,1,.3,1) forwards; opacity: 0; animation-delay: .3s; }
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.4) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Crystal animations */
+@keyframes cf  { 0%,100%{transform:translateY(0px)}  50%{transform:translateY(-10px)} }
+@keyframes cf2 { 0%,100%{transform:translateY(-4px)} 50%{transform:translateY(6px)} }
+@keyframes glint { 0%,100%{opacity:.3} 50%{opacity:1} }
+@keyframes rot { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes slideIn { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:none} }
+@keyframes fadeOut { 0%{opacity:1} 80%{opacity:1} 100%{opacity:0} }
+.cf  { animation: cf  6s ease-in-out infinite; }
+.cf2 { animation: cf2 8s ease-in-out infinite 1.2s; }
+.cf3 { animation: cf  7s ease-in-out infinite .6s; }
+.glint { animation: glint 2.4s ease-in-out infinite; }
+.float { animation: float 8s ease-in-out infinite; }
+
+/* Nav */
+.nav-a { position:relative; padding-bottom:2px; }
+.nav-a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1.5px; background:#b45309; transition:width .22s ease; }
+.nav-a:hover::after, .nav-a.active::after { width:100%; }
+
+/* Product cards */
+.pcard { transition: all .3s cubic-bezier(.16,1,.3,1); position: relative; }
+.pcard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(251,191,36,.08) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.pcard:hover { transform: translateY(-4px); background:#fffbeb !important; box-shadow:0 12px 40px rgba(180,83,9,.12); }
+.pcard:hover::before { opacity: 1; }
+.pcard-bar { width:0; transition:width .45s cubic-bezier(.16,1,.3,1); }
+.pcard:hover .pcard-bar { width:100%; }
+
+/* Mineral visual cards */
+.mcard { transition: all .35s cubic-bezier(.16,1,.3,1); position: relative; overflow: hidden; }
+.mcard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,.2) 100%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.mcard:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,.15); }
+.mcard:hover::after { opacity: 1; }
+
+/* Form fields */
+.fld {
+  width:100%; background:#fff; border:1.5px solid #e7e5e4; color:#1c1917;
+  font-family:'DM Sans',sans-serif; font-size:14px; padding:11px 14px;
+  transition:border-color .18s, box-shadow .18s;
+  outline:none;
+}
+.fld::placeholder { color:#a8a29e; }
+.fld:focus { border-color:#b45309; box-shadow:0 0 0 3px rgba(180,83,9,.1); }
+select.fld {
+  appearance:none; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 5L10 1' stroke='%23a8a29e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center; padding-right:32px;
+}
+select.fld:focus {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 5L10 1' stroke='%23b45309' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+select.fld option { background:#fff; color:#1c1917; }
+
+/* Toast */
+.toast { animation: slideIn .3s ease, fadeOut .4s ease 3.8s forwards; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:#fafaf9; }
+::-webkit-scrollbar-thumb { background:#d6d3d1; border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:#a8a29e; }
+
+/* Mobile menu */
+.mobile-menu { animation: slideIn .25s ease; }
+
+/* Section divider pattern */
+.divider-pattern {
+  background-image: repeating-linear-gradient(90deg, #e7e5e4 0px, #e7e5e4 1px, transparent 1px, transparent 40px);
+  height: 1px;
+}
